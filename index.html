@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Ecommerce</title>
+</head>
+<body>
+    <span class="flex items-center text-center justify-center py-2 bg-blue-700 text-white">
+        Now you can download Fashio on your cellphone through the App Storre and Play Store!
+    </span>
+
+  <!-- Header -->
+  <header class="bg-white sticky top-0 z-10">
+    <div class="mx-auto flex items-center justify-between pr-7">
+      <div class="flex">
+        <!-- Logo -->
+      <div class="h-20">
+                <img class="w-30 h-full" src="logo.png" alt="">
+            </div>
+
+      <!-- Desktop search + controls (hidden on small screens) -->
+      <div class="hidden sm:flex items-center gap-3">
+        <input id="searchInput" type="text" placeholder="Search products..."
+               class="rounded-full border border-gray-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+        <select id="categorySelect" class="rounded-lg border border-gray-200 px-3 py-2 hidden">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      </div>
+
+      <div class="flex items-center hidden md:block">
+            <span class="leading-none text-sm hover-blue-500 border-r-1 pr-5 ">
+              <a href="">Home</a>
+            </span>
+            <span class="leading-none text-sm hover-blue-500 border-r-1 px-5">
+              <a href="">Product</a>
+            </span>
+            <span class="leading-none text-sm hover-blue-500 border-r-1 px-5">
+              <a href="">Promo</a>
+            </span>
+            <span class="leading-none hover-blue-500 text-sm pl-5">
+              <a href="">Contact Us</a>
+            </span>
+        </div>
+
+      <!-- Desktop icons (hidden on small screens) -->
+      <div class="hidden sm:flex items-center gap-1">
+        <button id="addBtn" class="ml-2 bg-indigo-600 text-white px-5 py-1 rounded-full shadow-sm hover:bg-indigo-700">+ Add</button>
+
+        <button id="favViewBtn" class="relative p-2 rounded-md hover:bg-gray-100" title="Toggle favorites view">
+          <ion-icon name="heart-outline" class="size-6"></ion-icon>
+          <span id="favCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1 hidden"></span>
+        </button>
+
+        <button id="notifBtn" class="relative p-2 rounded-md hover:bg-gray-100" title="Notifications">
+          <ion-icon name="notifications-outline" class="size-6"></ion-icon>
+          <span id="notifCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1 hidden"></span>
+        </button>
+
+        <button id="cartBtn" class="relative p-2 rounded-md hover:bg-gray-100" title="Cart">
+          <ion-icon name="cart-outline" class="size-6"></ion-icon>
+          <span id="cartCount" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs rounded-full px-1 hidden"></span>
+        </button>
+
+        <button id="trashBtn" class="relative p-2 rounded-md hover:bg-gray-100" title="Trash">
+          <ion-icon name="trash-outline" class="size-6"></ion-icon>
+          <span id="trashCount" class="absolute -top-1 -right-1 bg-gray-800 text-white text-xs rounded-full px-1 hidden"></span>
+        </button>
+
+        <button id="profileBtn" class="p-2 rounded-md hover:bg-gray-100" title="Account">
+          <ion-icon name="person-sharp" class="size-6"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Mobile icons: search icon + burger (visible on small screens) -->
+      <div class="flex items-center gap-2 sm:hidden ml-auto">
+        <!-- Search icon (opens mobile search bar) -->
+        <button id="mobileSearchBtn" class="p-2 rounded-md hover:bg-gray-100" aria-label="Open search">
+          <ion-icon name="search-sharp" class="size-6"></ion-icon>
+        </button>
+
+        <!-- Burger icon (opens mobile menu drawer) -->
+        <button id="mobileMenuBtn" class="p-2 rounded-md hover:bg-gray-100" aria-label="Open menu">
+          <ion-icon name="menu-sharp" class="size-6"></ion-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile search bar (hidden by default) -->
+    <div id="mobileSearchBar" class="hidden sm:hidden bg-white border-t px-4 py-3">
+      <div class="flex items-center gap-2">
+        <input id="mobileSearchInput" type="text" placeholder="Search products..."
+               class="flex-1 rounded-full border border-gray-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+        <button id="mobileSearchClose" class="px-3 py-2 rounded-md bg-gray-100">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer (right side) -->
+  <aside id="mobileMenuDrawer" class="fixed right-0 top-0 h-full w-80 bg-white shadow-xl z-50 transform translate-x-full">
+    <div class="p-4 flex items-center justify-between border-b">
+      <h4 class="font-semibold">Menu</h4>
+      <button id="mobileMenuClose" class="px-3 py-1 rounded border">✕</button>
+    </div>
+
+    <div class="p-4 space-y-3">
+      <!-- Buttons in mobile menu call the same handlers as desktop -->
+      <button id="mobileAddBtn" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2">+ Add product</button>
+      <button id="mobileFavToggle" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2"><ion-icon name="heart-outline" class="size-6"></ion-icon>Favorites</button>
+      <button id="mobileNotifBtn" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2"><ion-icon name="notifications-outline" class="size-6"></ion-icon>Notifications</button>
+      <button id="mobileCartOpen" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2"><ion-icon name="cart-outline" class="size-6"></ion-icon>Cart</button>
+      <button id="mobileTrashOpen" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2"><ion-icon name="trash-outline" class="size-6"></ion-icon>Trash</button>
+      <button id="mobileProfileBtn" class="w-full text-left px-3 py-2 border rounded flex items-center gap-2"><ion-icon name="person-sharp" class="size-6"></ion-icon>Profile</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="mx-auto py-5 px-5 grid grid-cols-12 gap-6">
+    <!-- Sidebar filters -->
+    <aside class="col-span-12 lg:col-span-3 lg:sticky lg:top-24 self-start">
+      <div class="bg-white rounded-lg p-4 shadow">
+        <h4 class="font-semibold mb-3">Filters</h4>
+        <label class="text-sm text-gray-500">Category</label>
+        <select id="sideCategorySelect" class="w-full rounded-md border border-gray-200 px-3 py-2 mt-2 mb-4">
+          <option value="all">All</option>
+        </select>
+
+        <label class="text-sm text-gray-500">Price range</label>
+        <div class="flex gap-2 mt-2">
+          <input id="minPrice" type="number" placeholder="Min" class="w-1/2 rounded-md border border-gray-200 px-3 py-2" />
+          <input id="maxPrice" type="number" placeholder="Max" class="w-1/2 rounded-md border border-gray-200 px-3 py-2" />
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button id="applyPrice" class="flex-1 border rounded-md px-3 py-2 text-sm">Apply</button>
+          <button id="clearFilters" class="flex-1 border rounded-md px-3 py-2 text-sm">Clear</button>
+        </div>
+
+        <div class="mt-4">
+          <h5 class="font-medium text-sm mb-2">Quick pick</h5>
+          <div class="flex gap-2 flex-wrap">
+            <button data-cat="Running" class="px-3 py-1 border rounded text-sm">Running</button>
+            <button data-cat="Casual" class="px-3 py-1 border rounded text-sm">Casual</button>
+            <button data-cat="Basketball" class="px-3 py-1 border rounded text-sm">Basketball</button>
+            <button data-cat="Lifestyle" class="px-3 py-1 border rounded text-sm">Lifestyle</button>
+            <button data-cat="Training" class="px-3 py-1 border rounded text-sm">Training</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Products -->
+    <section class="col-span-12 lg:col-span-9">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-medium" id="resultText">Products</h3>
+        <div class="text-sm text-gray-500">Showing <span id="visibleCount"></span> of <span id="totalCount"></span></div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-5"></div>
+
+      <div class="mt-5 text-center">
+        <button id="showMoreBtn" class="px-4 py-2 bg-white border rounded-md shadow-sm">Show all</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="fixed right-0 top-0 h-full w-96 bg-white shadow-xl z-50 transform translate-x-full">
+    <div class="p-4 flex items-center justify-between border-b">
+      <h4 class="font-semibold">Your Cart</h4>
+      <div class="flex gap-2">
+        <button id="cartCloseBtn" class="px-2 py-1 rounded border">✕</button>
+      </div>
+    </div>
+    <div id="cartItemsWrap" class="p-4 overflow-auto" style="max-height:calc(100vh - 220px)"></div>
+    <div class="p-4 border-t">
+      <div class="flex justify-between items-center">
+        <div class="text-lg font-bold">Subtotal</div>
+        <div id="cartSubtotal" class="text-lg font-semibold">$0.00</div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <button id="checkoutBtn" class="flex-1 bg-indigo-600 text-white px-4 py-2 rounded">Checkout</button>
+        <button id="clearCartBtn" class="flex-1 border px-4 py-2 rounded">Clear</button>
+      </div>
+      <div class="mt-2 text-sm text-gray-500">You can also view as modal</div>
+      <div class="mt-2">
+        <button id="openCartModalFromDrawer" class="text-indigo-600 underline">Open cart modal</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Trash Drawer -->
+  <aside id="trashDrawer" class="fixed right-0 top-0 h-full w-96 bg-white shadow-xl z-50 transform translate-x-full">
+    <div class="p-4 flex items-center justify-between border-b">
+      <h4 class="font-semibold">Trash</h4>
+      <div class="flex gap-2">
+        <button id="trashCloseBtn" class="px-2 py-1 rounded border">✕</button>
+      </div>
+    </div>
+    <div id="trashItemsWrap" class="p-4 overflow-auto" style="max-height:calc(100vh - 250px)"></div>
+    <div class="p-4 border-t">
+      <div class="flex gap-2">
+        <button id="restoreAllBtn" class="flex-1 border px-4 py-2 rounded">Restore all</button>
+        <button id="emptyTrashBtn" class="flex-1 bg-red-600 text-white px-4 py-2 rounded">Empty trash</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Modal (centered) -->
+  <div id="productModalBackdrop" class="fixed inset-0 bg-black bg-opacity-40 hidden flex items-center justify-center z-40 overflow-auto">
+    <div class="bg-white rounded-lg max-w-4xl w-full mx-4 p-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start">
+        <h3 id="modalTitle" class="text-xl font-semibold"></h3>
+        <div class="flex gap-2 items-center justify-center">
+          <!-- Heart icon -->
+          <button id="modalLikeBtn" class="px-3 pb-2" title="Like">
+            <span id="modalLikeIcon" class="text-xl">🤍</span>
+          </button>
+
+          <!-- Delete button directly to the right of the heart (always shown) -->
+          <button id="modalDeleteBtn" class="px-3 py-1" title="Move to Trash">
+            <ion-icon name="trash-outline" class="size-6"></ion-icon>
+          </button>
+
+          <button id="modalClose" class="px-3 pb-2">✕</button>
+        </div>
+      </div>
+      <div class="mt-4 md:flex gap-6">
+        <img id="modalImg" src="" alt="product" class="w-full md:w-96 h-64 object-cover rounded" />
+        <div class="flex-1">
+          <p id="modalDesc" class="text-gray-600"></p>
+          <div class="mt-4 text-2xl font-bold" id="modalPrice"></div>
+          <div class="mt-4 flex gap-3">
+            <button id="buyBtn" class="px-4 py-2 bg-indigo-600 text-white rounded">Buy</button>
+            <button id="addToFavFromModal" class="px-4 py-2 border rounded">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div id="addModalBackdrop" class="fixed inset-0 bg-black bg-opacity-40 hidden flex items-center justify-center z-40 overflow-auto">
+    <div class="bg-white rounded-lg max-w-2xl w-full mx-4 p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-semibold">Add product</h3>
+        <button id="addModalClose" class="px-3 py-1 border rounded">✕</button>
+      </div>
+      <form id="addProductForm" class="mt-4 grid gap-3">
+        <input id="newProductName" name="title" placeholder="Title" required class="border rounded px-3 py-2" />
+        <input id="newProductCategory" name="category" placeholder="Category (e.g. Running)" required class="border rounded px-3 py-2" />
+        <input id="newProductPrice" name="price" type="number" placeholder="Price" required class="border rounded px-3 py-2" />
+        <textarea id="newProductDescription" name="description" placeholder="Description" rows="4" class="border rounded px-3 py-2"></textarea>
+        <div class="flex gap-2">
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Add product</button>
+          <!-- <button type="button" id="autoFillBtn" class="px-4 py-2 border rounded">Auto-fill example</button> -->
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastWrap" class="fixed right-4 top-20 flex flex-col gap-3 z-70"></div>
+
+   <!-- FOOTER -->
+    <footer class="bg-white w-full p-5 sm:p-10 flex flex-col gap-10 animate__animated animate__fadeInUp">
+        <div class="flex flex-col lg:flex-row justify-between gap-10">
+        <div>
+            <h3 class="text-blue-800 font-bold text-3xl">
+            FASHIO
+            </h3>
+            <p class="mt-7 mb-7">
+            Our vision is to provide convenience <br> and help increase your sales business
+            </p>
+            <a href="index.html" class="text-blue-800 hover:text-blue-500 transition">
+            Home
+            </a>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-10 sm:gap-20">
+            <div>
+            <h5 class="font-medium text-lg">About</h5>
+            <ul class="flex flex-col gap-5 mt-7">
+                <li class="hover:text-blue-500 transition">How it works</li>
+                <li class="hover:text-blue-500 transition">Featured</li>
+                <li class="hover:text-blue-500 transition">Partnership</li>
+                <li class="hover:text-blue-500 transition">Business Relation</li>
+            </ul>
+            </div>
+            <div>
+            <h5 class="font-medium text-lg">Community</h5>
+            <ul class="flex flex-col gap-5 mt-7">
+                <li class="hover:text-blue-500 transition">Events</li>
+                <li class="hover:text-blue-500 transition">Blog</li>
+                <li class="hover:text-blue-500 transition">Podcast</li>
+                <li class="hover:text-blue-500 transition">Invite a friend</li>
+            </ul>
+            </div>
+            <div>
+            <h5 class="font-medium text-lg">Socials</h5>
+            <ul class="flex flex-col gap-5 mt-7">
+                <li class="hover:text-blue-500 transition">Discord</li>
+                <li class="hover:text-blue-500 transition">Instagram</li>
+                <li class="hover:text-blue-500 transition">Twitter</li>
+                <li class="hover:text-blue-500 transition">Facebook</li>
+            </ul>
+            </div>
+        </div>
+        </div>
+        <div class="flex flex-col gap-5 sm:gap-10">
+        <hr class="border border-gray-200">
+        <div class="flex flex-col sm:flex-row justify-between items-center font-medium gap-3 sm:gap-0">
+            <p>&copy;2022 FASHIO. All rights reserved</p>
+            <div class="flex gap-5 sm:gap-20">
+            <p class="hover:text-blue-500 transition">Privacy & Policy</p>
+            <p class="hover:text-blue-500 transition">Terms & Condition</p>
+            </div>
+        </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+#cartDrawer,
+#trashDrawer,
+#mobileMenuDrawer {
+    transition: transform 240ms ease;
+}
